@@ -1,0 +1,218 @@
+(* Content-type: application/vnd.wolfram.mathematica *)
+
+(*** Wolfram Notebook File ***)
+(* http://www.wolfram.com/nb *)
+
+(* CreatedBy='Mathematica 13.3' *)
+
+(*CacheID: 234*)
+(* Internal cache information:
+NotebookFileLineBreakTest
+NotebookFileLineBreakTest
+NotebookDataPosition[       158,          7]
+NotebookDataLength[      7844,        210]
+NotebookOptionsPosition[      7266,        192]
+NotebookOutlinePosition[      7668,        208]
+CellTagsIndexPosition[      7625,        205]
+WindowFrame->Normal*)
+
+(* Beginning of Notebook Content *)
+Notebook[{
+
+Cell[CellGroupData[{
+Cell[BoxData[{
+ RowBox[{
+  RowBox[{
+   RowBox[{"JacobiIteration", "[", 
+    RowBox[{"A_", ",", "b_"}], "]"}], ":=", 
+   RowBox[{"(", "\[IndentingNewLine]", 
+    RowBox[{
+     RowBox[{"tol", "=", 
+      SuperscriptBox["10", 
+       RowBox[{"-", "5"}]]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"maxIter", "=", "100"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"iter", "=", "0"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"n", "=", 
+      RowBox[{"Length", "[", "A", "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"xnew", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{"0", ",", "n"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"xold", "=", 
+      RowBox[{"Table", "[", 
+       RowBox[{"0", ",", "n"}], "]"}]}], ";", "\[IndentingNewLine]", 
+     RowBox[{"For", "[", 
+      RowBox[{
+       RowBox[{"i", "=", "1"}], ",", 
+       RowBox[{"i", "<=", "n"}], ",", 
+       RowBox[{"i", "++"}], ",", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"xnew", "[", 
+         RowBox[{"[", "i", "]"}], "]"}], "=", 
+        FractionBox[
+         RowBox[{
+          RowBox[{"b", "[", 
+           RowBox[{"[", "i", "]"}], "]"}], "-", 
+          RowBox[{"Sum", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"A", "[", 
+              RowBox[{"[", 
+               RowBox[{"i", ",", "j"}], "]"}], "]"}], "*", 
+             RowBox[{"xold", "[", 
+              RowBox[{"[", "j", "]"}], "]"}]}], ",", 
+            RowBox[{"{", 
+             RowBox[{"j", ",", "1", ",", 
+              RowBox[{"i", "-", "1"}]}], "}"}]}], "]"}], "-", 
+          RowBox[{"Sum", "[", 
+           RowBox[{
+            RowBox[{
+             RowBox[{"A", "[", 
+              RowBox[{"[", 
+               RowBox[{"i", ",", "j"}], "]"}], "]"}], "*", 
+             RowBox[{"xold", "[", 
+              RowBox[{"[", "j", "]"}], "]"}]}], ",", 
+            RowBox[{"{", 
+             RowBox[{"j", ",", 
+              RowBox[{"i", "+", "1"}], ",", "n"}], "}"}]}], "]"}]}], 
+         RowBox[{"A", "[", 
+          RowBox[{"[", 
+           RowBox[{"i", ",", "i"}], "]"}], "]"}]]}]}], "\[IndentingNewLine]", 
+      "]"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"iter", "++"}], ";", "\[IndentingNewLine]", 
+     RowBox[{"While", "[", 
+      RowBox[{
+       RowBox[{
+        RowBox[{
+         RowBox[{"Norm", "[", 
+          RowBox[{"xnew", "-", "xold"}], "]"}], ">", "tol"}], " ", "&&", 
+        RowBox[{"iter", "<", "maxIter"}]}], ",", "\[IndentingNewLine]", 
+       RowBox[{
+        RowBox[{"xold", "=", "xnew"}], ";", "\[IndentingNewLine]", 
+        RowBox[{"For", "[", 
+         RowBox[{
+          RowBox[{"i", "=", "1"}], ",", 
+          RowBox[{"i", "<=", "n"}], ",", 
+          RowBox[{"i", "++"}], ",", "\[IndentingNewLine]", 
+          RowBox[{
+           RowBox[{"xnew", "[", 
+            RowBox[{"[", "i", "]"}], "]"}], "=", 
+           FractionBox[
+            RowBox[{
+             RowBox[{"b", "[", 
+              RowBox[{"[", "i", "]"}], "]"}], "-", 
+             RowBox[{"Sum", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"A", "[", 
+                 RowBox[{"[", 
+                  RowBox[{"i", ",", "j"}], "]"}], "]"}], "*", 
+                RowBox[{"xold", "[", 
+                 RowBox[{"[", "j", "]"}], "]"}]}], ",", 
+               RowBox[{"{", 
+                RowBox[{"j", ",", "1", ",", 
+                 RowBox[{"i", "-", "1"}]}], "}"}]}], "]"}], "-", 
+             RowBox[{"Sum", "[", 
+              RowBox[{
+               RowBox[{
+                RowBox[{"A", "[", 
+                 RowBox[{"[", 
+                  RowBox[{"i", ",", "j"}], "]"}], "]"}], "*", 
+                RowBox[{"xold", "[", 
+                 RowBox[{"[", "j", "]"}], "]"}]}], ",", 
+               RowBox[{"{", 
+                RowBox[{"j", ",", 
+                 RowBox[{"i", "+", "1"}], ",", "n"}], "}"}]}], "]"}]}], 
+            RowBox[{"A", "[", 
+             RowBox[{"[", 
+              RowBox[{"i", ",", "i"}], "]"}], "]"}]]}]}], 
+         "\[IndentingNewLine]", "]"}], ";", "\[IndentingNewLine]", 
+        RowBox[{"iter", "++"}], ";"}]}], "\[IndentingNewLine]", "]"}], ";", 
+     "\[IndentingNewLine]", "\[IndentingNewLine]", 
+     RowBox[{"{", 
+      RowBox[{"xnew", ",", "iter"}], "}"}]}], "\[IndentingNewLine]", ")"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"A", "=", 
+   RowBox[{"{", 
+    RowBox[{
+     RowBox[{"{", 
+      RowBox[{"4.", ",", 
+       RowBox[{"-", "1"}], ",", "1"}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{
+       RowBox[{"-", "1"}], ",", "4", ",", 
+       RowBox[{"-", "2"}]}], "}"}], ",", 
+     RowBox[{"{", 
+      RowBox[{"1", ",", 
+       RowBox[{"-", "2"}], ",", "4"}], "}"}]}], "}"}]}], 
+  ";"}], "\[IndentingNewLine]", 
+ RowBox[{
+  RowBox[{"b", "=", 
+   RowBox[{"{", 
+    RowBox[{"12", ",", 
+     RowBox[{"-", "1"}], ",", "5"}], "}"}]}], ";"}], "\[IndentingNewLine]", 
+ RowBox[{"JacobiIteration", "[", 
+  RowBox[{"A", ",", "b"}], "]"}], "\[IndentingNewLine]", 
+ RowBox[{"LinearSolve", "[", 
+  RowBox[{"A", ",", "b"}], "]"}], "\[IndentingNewLine]"}], "Input",
+ CellChangeTimes->{{4.0051906384790025`*^9, 4.005190665060181*^9}, {
+  4.0051918067291317`*^9, 4.005191835366362*^9}, {4.005191896496759*^9, 
+  4.0051919585715427`*^9}, {4.005191992314727*^9, 4.00519201592002*^9}, {
+  4.005192118251399*^9, 4.005192122452041*^9}, {4.0051921847301826`*^9, 
+  4.0051923016985683`*^9}, {4.005192333707676*^9, 4.0051924596719046`*^9}, {
+  4.005192495280945*^9, 4.0051925295468874`*^9}, {4.0051925596921663`*^9, 
+  4.005192649518368*^9}, {4.0051926831809387`*^9, 4.0051926964061575`*^9}, {
+  4.005192729408089*^9, 4.005192756130536*^9}, {4.005192800066801*^9, 
+  4.005192800788228*^9}, {4.0051935786919537`*^9, 4.0051935858139524`*^9}, {
+  4.0051937019526796`*^9, 4.0051937232232656`*^9}},
+ CellLabel->"In[33]:=",ExpressionUUID->"9ded49e0-38f7-4ddf-beeb-336b09bc441d"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{
+   RowBox[{"{", 
+    RowBox[{
+    "2.999998511837403`", ",", "1.000002032809705`", ",", 
+     "0.9999979670738797`"}], "}"}], ",", "34"}], "}"}]], "Output",
+ CellChangeTimes->{
+  4.005192700365733*^9, {4.005192736168086*^9, 4.0051927574058123`*^9}, 
+   4.0051928091273394`*^9, 4.005193593052825*^9, {4.00519370603503*^9, 
+   4.0051937264140863`*^9}},
+ CellLabel->"Out[36]=",ExpressionUUID->"0280dcde-e944-4e83-a002-6c9e95f0aff9"],
+
+Cell[BoxData[
+ RowBox[{"{", 
+  RowBox[{"3.`", ",", "1.`", ",", "1.`"}], "}"}]], "Output",
+ CellChangeTimes->{
+  4.005192700365733*^9, {4.005192736168086*^9, 4.0051927574058123`*^9}, 
+   4.0051928091273394`*^9, 4.005193593052825*^9, {4.00519370603503*^9, 
+   4.005193726426323*^9}},
+ CellLabel->"Out[37]=",ExpressionUUID->"190615c2-880a-4623-84b6-fe6d18ff69e0"]
+}, Open  ]]
+},
+WindowSize->{1440, 747.75},
+WindowMargins->{{-6, Automatic}, {Automatic, -6}},
+FrontEndVersion->"13.3 for Microsoft Windows (64-bit) (July 24, 2023)",
+StyleDefinitions->"Default.nb",
+ExpressionUUID->"d338d192-ed03-4600-9d82-79b48af1f2ac"
+]
+(* End of Notebook Content *)
+
+(* Internal cache information *)
+(*CellTagsOutline
+CellTagsIndex->{}
+*)
+(*CellTagsIndex
+CellTagsIndex->{}
+*)
+(*NotebookFileOutline
+Notebook[{
+Cell[CellGroupData[{
+Cell[580, 22, 5835, 145, 634, "Input",ExpressionUUID->"9ded49e0-38f7-4ddf-beeb-336b09bc441d"],
+Cell[6418, 169, 469, 11, 32, "Output",ExpressionUUID->"0280dcde-e944-4e83-a002-6c9e95f0aff9"],
+Cell[6890, 182, 360, 7, 32, "Output",ExpressionUUID->"190615c2-880a-4623-84b6-fe6d18ff69e0"]
+}, Open  ]]
+}
+]
+*)
+
